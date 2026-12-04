@@ -223,7 +223,8 @@ function abreviadorNomes(nomeCompleto) {
  * @return {boolean} Verdadeiro se a data for válida, falso em caso contrário.
  */
 function dataValida(data) {
-    if (data.length !== 10) {
+    // Exige exatamente dd/mm/aaaa, só com dígitos (parseInt aceitaria espaços, como em " 1/ 1/ 24").
+    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(data)) {
         return false;
     }
 
